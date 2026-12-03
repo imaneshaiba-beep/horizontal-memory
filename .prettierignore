@@ -1,0 +1,5 @@
+dist
+node_modules
+public/mediapipe
+package-lock.json
+*.md

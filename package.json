@@ -1,0 +1,52 @@
+{
+  "name": "horizontal-memory",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/copy-mediapipe.mjs && node scripts/check-site.mjs --warn",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:site": "node scripts/check-site.mjs",
+    "predev": "node scripts/copy-mediapipe.mjs",
+    "test": "node scripts/test-gesture.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  },
+  "description": "A full-screen visual diary with a custom WebGL transition, hand navigation and offline support.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "webgl",
+    "three.js",
+    "pwa",
+    "portfolio",
+    "creative-coding",
+    "accessibility",
+    "vite"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "private": true,
+  "author": "Imane Shaiba",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imaneshaiba-beep/horizontal-memory.git"
+  },
+  "homepage": "https://horizontal-memory.vercel.app"
+}
