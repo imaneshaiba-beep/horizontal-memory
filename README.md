@@ -19,7 +19,7 @@ The interface is in French.
 - **Hand navigation** (optional): point your index finger at the camera and move it up or down. MediaPipe runs entirely in the browser.
 - **Installable PWA** with a hand-written service worker; works offline after the first visit.
 - **Accessibility**: keyboard control, button alternatives to every gesture, screen-reader announcements, focus-managed dialogs, reduced-motion support and a no-WebGL fallback. Targets WCAG 2.2 AA; not externally audited.
-- **Privacy**: no cookies, no analytics, no third-party requests. Fonts and the MediaPipe model are self-hosted, behind a strict Content Security Policy.
+- **Privacy (GDPR, Belgian law)**: no cookies, no analytics, no third-party requests. Fonts and the MediaPipe model are self-hosted, behind a strict Content Security Policy.
 
 ## Stack
 

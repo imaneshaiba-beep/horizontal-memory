@@ -9,6 +9,7 @@ export const isLegalRoute = (r) => r === LEGAL_HOME || r in LEGAL_ROUTES;
 
 export const LEGAL_ROUTES = {
   "mentions-legales": "Mentions légales",
+  conditions: "Conditions d'utilisation",
   confidentialite: "Confidentialité et cookies",
   accessibilite: "Déclaration d'accessibilité",
   credits: "Crédits",
@@ -76,6 +77,7 @@ function MentionsLegales() {
           Éditeur et directeur de la publication : <Field value={author.name} label="Prénom Nom" />
         </li>
         <li>Statut : {author.status}</li>
+        <li>Numéro d'entreprise : aucun, le site n'exerce aucune activité commerciale</li>
         <li>
           Contact : <Field value={author.email} label="adresse e-mail de contact" />
         </li>
@@ -123,7 +125,7 @@ function MentionsLegales() {
       <p>Les liens vers des sites tiers sont fournis pour information. L'éditeur n'exerce aucun contrôle sur leur contenu.</p>
 
       <H3>Droit applicable</H3>
-      <p>Le présent site est soumis au droit français.</p>
+      <p>Le présent site est soumis au droit belge, sans préjudice des protections dont tu bénéficies dans ton pays de résidence.</p>
     </>
   );
 }
@@ -147,20 +149,32 @@ function Confidentialite() {
         <Field value={author.name} label="Prénom Nom" /> — contact : <Field value={author.email} label="adresse e-mail de contact" />.
       </p>
 
-      <H3>Données enregistrées sur ton appareil</H3>
+      <H3>Cookies et stockage sur ton appareil</H3>
       <p>
-        Quand tu ajoutes un souvenir (photo, date, texte), il est conservé dans la base de données locale de ton navigateur (IndexedDB, base{" "}
-        <code>horizontal-memory</code>). Cette information ne quitte jamais ton appareil : elle n'est pas transmise à l'éditeur. Ce stockage
-        est strictement nécessaire à la fonction que tu demandes (retrouver tes souvenirs à ta prochaine visite) et ne nécessite donc pas de
-        consentement.
+        Le site ne dépose <strong>aucun cookie</strong>. Il utilise seulement les stockages ci-dessous, strictement nécessaires au service
+        que tu demandes. Ils sont à ce titre exemptés de consentement (article 10/2 de la loi du 30 juillet 2018), et aucun bandeau n'est
+        donc affiché.
       </p>
+      <ul className="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          <strong>
+            Base locale <code>horizontal-memory</code>
+          </strong>{" "}
+          (IndexedDB) : les photos, dates et textes que tu ajoutes, pour les retrouver à ta prochaine visite. Conservés jusqu'à ce que tu
+          les effaces.
+        </li>
+        <li>
+          <strong>
+            Cache <code>hm-…</code> et service worker
+          </strong>{" "}
+          : les fichiers du site (pages, polices, photos de démonstration, et le moteur de détection de la main si tu l'as activé), pour
+          fonctionner hors ligne. Remplacés à chaque nouvelle version.
+        </li>
+      </ul>
       <p className="mt-3">
-        Le site installe aussi un <em>service worker</em> et un cache pour fonctionner hors ligne : ils ne contiennent que les fichiers du
-        site (pages, photographies, polices).
-      </p>
-      <p className="mt-3">
-        Ces souvenirs restent sur cet appareil, dans ce navigateur. Ils disparaissent si tu effaces les données du site, si tu les supprimes
-        en désinstallant l'application, ou en navigation privée. Garde toujours tes photos originales.
+        Ces données restent sur cet appareil, dans ce navigateur, et ne sont pas transmises à l'éditeur. Elles disparaissent si tu effaces
+        les données du site, ou si tu les supprimes en désinstallant l'application. Le navigateur peut aussi les supprimer de lui-même.
+        Garde toujours tes photos originales.
       </p>
       <ClearData />
 
@@ -171,10 +185,13 @@ function Confidentialite() {
         quand tu quittes la page. Rien n'est affiché à l'écran : l'image de la caméra n'est jamais montrée.
       </p>
       <p className="mt-3">
-        La détection de la main est faite par <A href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe</A>,
-        exécuté entièrement dans ton navigateur (WebAssembly). Le modèle et le moteur sont hébergés sur ce site : aucune image, aucun point
-        de repère de la main et aucune donnée biométrique n'est enregistré, conservé ni envoyé, ni à l'éditeur ni à un tiers. Seul un
-        déplacement du doigt, converti en défilement, est utilisé, puis oublié.
+        La base légale est ton consentement : tu peux le retirer à tout moment en désactivant « Main » ou dans les réglages de ton
+        navigateur. La détection de la main est faite par{" "}
+        <A href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe</A>, exécuté entièrement dans ton
+        navigateur (WebAssembly). Le modèle et le moteur sont hébergés sur ce site : aucune image, aucun point de repère de la main et
+        aucune donnée biométrique n'est enregistré, conservé ni envoyé, ni à l'éditeur ni à un tiers. Seul un déplacement du doigt, converti
+        en défilement, est utilisé, puis oublié. La bibliothèque de Google tente d'envoyer des statistiques techniques d'utilisation à
+        Google : la politique de sécurité du site bloque cette connexion.
       </p>
 
       <H3>Tes photos</H3>
@@ -189,18 +206,25 @@ function Confidentialite() {
         carte ou réseau social n'est intégré.
       </p>
 
-      <H3>Journaux de l'hébergeur</H3>
+      <H3>Hébergeur et journaux techniques</H3>
       <p>
-        Comme tout serveur web, l'hébergeur ({site.host.name}) peut enregistrer des journaux techniques (adresse IP, date, page demandée)
-        pour assurer la sécurité et le fonctionnement du service, selon sa propre politique de confidentialité.
+        Pour te servir les pages, l'hébergeur ({site.host.name}, États-Unis) traite des données techniques, dont ton adresse IP, la date et
+        la page demandée. La base légale est l'intérêt légitime à faire fonctionner et sécuriser le site (article 6.1.f du RGPD). Vercel se
+        déclare certifié au titre du cadre de protection des données UE–États-Unis (Data Privacy Framework). Les durées de conservation sont
+        fixées par Vercel : voir sa <A href="https://vercel.com/legal/privacy-policy">politique de confidentialité</A>. L'éditeur n'utilise
+        aucun outil de statistiques et ne croise pas ces données.
       </p>
 
-      <H3>Tes droits</H3>
+      <H3>Tes droits et l'effacement</H3>
       <p>
-        Conformément au RGPD et à la loi Informatique et Libertés, tu disposes d'un droit d'accès, de rectification, d'effacement, de
-        limitation et d'opposition. L'éditeur ne détenant aucune donnée te concernant, tu peux exercer l'essentiel de ces droits toi-même
-        avec le bouton ci-dessus. Pour toute question : <Field value={author.email} label="adresse e-mail de contact" />. En cas de
-        désaccord, tu peux saisir la <A href="https://www.cnil.fr/fr/plaintes">CNIL</A>.
+        Le RGPD et la loi belge du 30 juillet 2018 te donnent un droit d'accès, de rectification, d'effacement, de limitation, d'opposition
+        et de portabilité. Tes souvenirs étant uniquement chez toi, tu les effaces toi-même, un par un ou avec le bouton « Effacer toutes
+        mes données » ci-dessus. Pour toute autre demande : <Field value={author.email} label="adresse e-mail de contact" />. Une réponse
+        t'est apportée dans un délai d'un mois.
+      </p>
+      <p className="mt-3">
+        Tu peux aussi introduire une réclamation auprès de l'
+        <A href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</A>, rue de la Presse 35, 1000 Bruxelles.
       </p>
     </>
   );
@@ -212,8 +236,8 @@ function Accessibilite() {
     <>
       <H3>Engagement</H3>
       <p>
-        {site.name} s'efforce de respecter les <A href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</A> au niveau AA et le{" "}
-        <A href="https://accessibilite.numerique.gouv.fr/">RGAA 4</A>. Cette déclaration s'applique à l'ensemble du site.
+        {site.name} vise le niveau AA des <A href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</A>. Cette déclaration s'applique à l'ensemble du
+        site.
       </p>
 
       <H3>État de conformité</H3>
@@ -229,7 +253,7 @@ function Accessibilite() {
         <li>Chaque photographie a une description textuelle ; le souvenir affiché est annoncé aux lecteurs d'écran.</li>
         <li>Lien d'évitement, repères de page (en-tête, contenu principal, pied de page), boîtes de dialogue avec gestion du focus.</li>
         <li>Respect de la préférence « réduire les animations » : transitions et effets de mouvement atténués.</li>
-        <li>Alternative statique si WebGL n'est pas disponible. Contrastes de texte vérifiés sur fond sombre.</li>
+        <li>Alternative statique si WebGL n'est pas disponible. Voiles sombres derrière les textes.</li>
         <li>
           La navigation à la main (caméra) est un complément facultatif : elle ne remplace ni le clavier, ni les boutons, ni la molette.
         </li>
@@ -249,8 +273,8 @@ function Accessibilite() {
 
       <H3>Signaler un problème</H3>
       <p>
-        Si tu n'arrives pas à accéder à un contenu, écris à <Field value={author.email} label="adresse e-mail de contact" />. Sans réponse
-        satisfaisante, tu peux saisir le <A href="https://formulaire.defenseurdesdroits.fr/">Défenseur des droits</A>.
+        Si tu n'arrives pas à accéder à un contenu, écris à <Field value={author.email} label="adresse e-mail de contact" />. En cas de
+        discrimination liée à un handicap, tu peux contacter <A href="https://www.unia.be">Unia</A>.
       </p>
       <p className="mt-3 text-sm text-white/80">Déclaration établie le {site.lastUpdated}.</p>
     </>
@@ -290,7 +314,30 @@ function Credits() {
   );
 }
 
+function Conditions() {
+  return (
+    <>
+      <H3>Objet</H3>
+      <p>
+        {site.name} est un journal visuel gratuit, sans compte, sans publicité et sans vente. Il n'y a donc ni conditions de vente, ni droit
+        de rétractation à exercer. Utiliser le site vaut acceptation des présentes conditions.
+      </p>
+      <H3>Tes contenus</H3>
+      <p>
+        Les photos et textes que tu ajoutes restent sur ton appareil. Ils restent les tiens. Tu es responsable de leur usage, notamment du
+        respect du droit à l'image des personnes photographiées et des droits d'auteur.
+      </p>
+      <H3>Disponibilité et responsabilité</H3>
+      <p>
+        Le site est proposé en l'état, sans garantie de disponibilité ni de conservation des souvenirs : garde toujours une copie de tes
+        photos. Rien dans ces conditions ne limite les droits que la loi t'accorde.
+      </p>
+    </>
+  );
+}
+
 const PAGES = {
+  conditions: Conditions,
   "mentions-legales": MentionsLegales,
   confidentialite: Confidentialite,
   accessibilite: Accessibilite,

@@ -5,7 +5,7 @@ export default {
   tagline: "Un journal de lumière, de janvier à décembre.",
   description:
     "Horizontal Memory est un journal intime visuel : une photo, une date, quelques mots. Défile de janvier à décembre à travers des souvenirs en lumière néon. Projet de portfolio, 100 % local, sans cookie.",
-  locale: "fr_FR",
+  locale: "fr_BE",
   lang: "fr",
   themeColor: "#000000",
   lastUpdated: "2026-12-03",

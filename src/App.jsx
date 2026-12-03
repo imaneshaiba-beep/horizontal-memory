@@ -289,7 +289,7 @@ function Experience() {
         <footer className="absolute inset-x-0 bottom-[max(0.2rem,env(safe-area-inset-bottom))] flex justify-center px-4">
           <a
             href="#/informations"
-            className="inline-flex min-h-7 items-center font-sans text-[9px] font-medium uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-white focus-visible:text-white"
+            className="inline-flex min-h-7 items-center font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-white focus-visible:text-white"
           >
             Informations légales
           </a>

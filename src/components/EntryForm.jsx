@@ -127,6 +127,12 @@ export default function EntryForm({ onClose, onAdd }) {
             {text.length}/160
           </p>
         </div>
+        <p className="font-sans text-[0.75rem] font-medium leading-relaxed text-white/75">
+          Ta photo reste sur cet appareil, rien n'est envoyé.{" "}
+          <a href="#/confidentialite" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">
+            Confidentialité<span className="sr-only"> (s'ouvre dans un nouvel onglet)</span>
+          </a>
+        </p>
         <p id="f-error" role="alert" className="font-sans text-[0.85rem] font-medium leading-relaxed text-[#ff8aa5]">
           {error}
         </p>
